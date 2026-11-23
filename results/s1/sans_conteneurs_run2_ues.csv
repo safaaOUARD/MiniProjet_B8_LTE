@@ -1,0 +1,6 @@
+scenario,config,run,containers,ue,label,type,x,y,z,speed_kmh,cell,dist_enb_m,dl_rsrp_dbm,dl_sinr_db,ul_sinr_db,n_ho,n_ho_ok,n_ho_fail,n_rlf
+s1,sans_conteneurs,2,0,0,grue_quai_STS,grue,450,30,20,0,1,64.0312,-60.0054,63.2337,36.895,0,0,0,0
+s1,sans_conteneurs,2,0,1,grue_parc_RTG,grue,315,275,12,0,1,276.134,-78.4011,44.838,30.9817,0,0,0,0
+s1,sans_conteneurs,2,0,2,camera_quai,camera,700,40,6,0,1,202.237,-75.7462,47.4928,34.2721,0,0,0,0
+s1,sans_conteneurs,2,0,3,camera_parc,camera,765,465,6,0,1,475.657,-76.343,46.8961,27.3856,0,0,0,0
+s1,sans_conteneurs,2,0,4,capteur_reefer,iot,615,275,2.5,0,1,235.053,-72.9513,50.2878,44.0346,0,0,0,0

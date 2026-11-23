@@ -1,0 +1,13 @@
+scenario,config,run,algo,speed_kmh,ue,label,type,x,y,z,speed_kmh,cell,dist_enb_m,dl_rsrp_dbm,dl_sinr_db,ul_sinr_db,n_ho,n_ho_ok,n_ho_fail,n_rlf
+s4,A3_moyen_v15,3,A3_moyen,15,0,agv_1_quai,agv_quai,100,90,2,15,2,400.5,-64.1043,55.4518,33.4445,1,1,0,0
+s4,A3_moyen_v15,3,A3_moyen,15,1,agv_2_quai,agv_quai,900,90,2,15,2,400.5,-60.6591,60.7021,35.045,1,1,0,0
+s4,A3_moyen_v15,3,A3_moyen,15,2,agv_3_quai,agv_quai,300,90,2,15,2,200.998,-60.8317,57.3639,30.3721,3,3,0,0
+s4,A3_moyen_v15,3,A3_moyen,15,3,agv_4_parc,agv_parc,200,275,2,15,2,363.352,-100.362,22.0191,-13.6728,0,0,0,0
+s4,A3_moyen_v15,3,A3_moyen,15,4,agv_5_parc,agv_parc,800,275,2,15,3,207.183,-98.6578,21.1576,-18.639,2,2,0,0
+s4,A3_moyen_v15,3,A3_moyen,15,5,agv_6_parc,agv_parc,700,275,2,15,2,286.4,-97.5354,24.8213,4.63894,4,4,0,0
+s4,A3_moyen_v15,3,A3_moyen,15,6,camera_120,camera,120,40,6,0,1,58.3095,-67.031,53.3173,15.984,0,0,0,0
+s4,A3_moyen_v15,3,A3_moyen,15,7,camera_220,camera,220,40,6,0,1,58.3095,-61.9677,57.6334,31.1121,0,0,0,0
+s4,A3_moyen_v15,3,A3_moyen,15,8,camera_450,camera,450,40,6,0,2,58.3095,-63.0521,57.5935,12.0757,0,0,0,0
+s4,A3_moyen_v15,3,A3_moyen,15,9,camera_550,camera,550,40,6,0,2,58.3095,-59.8037,61.3053,-0.98409,0,0,0,0
+s4,A3_moyen_v15,3,A3_moyen,15,10,camera_780,camera,780,40,6,0,3,58.3095,-61.781,58.9166,16.1675,0,0,0,0
+s4,A3_moyen_v15,3,A3_moyen,15,11,camera_880,camera,880,40,6,0,3,58.3095,-62.3802,58.2466,10.5092,0,0,0,0

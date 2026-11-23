@@ -1,0 +1,25 @@
+config,flux,delai_ms,gigue_ms,%>20ms,pertes_%
+sans_bearers,Commandes grues (DL),353.23,2.74,99.82,1.48
+sans_bearers,Retour d'état grues (UL),450.59,1.13,99.76,5.84
+sans_bearers,Voix PTT (DL),317.85,2.78,99.53,0.15
+sans_bearers,Voix PTT (UL),56.74,0.69,9.97,0.04
+sans_bearers,Vidéo grues + caméras (UL),301.57,0.78,66.5,17.89
+sans_bearers,Données IHM grues (DL),352.19,2.81,99.85,28.74
+bearers_PF,Commandes grues (DL),6.59,2.67,0.02,0.0
+bearers_PF,Retour d'état grues (UL),5.69,0.0,0.0,0.0
+bearers_PF,Voix PTT (DL),6.54,2.67,0.0,0.0
+bearers_PF,Voix PTT (UL),5.69,0.0,0.0,0.0
+bearers_PF,Vidéo grues + caméras (UL),317.18,0.84,66.51,18.51
+bearers_PF,Données IHM grues (DL),502.95,3.34,99.89,48.94
+bearers_PSS,Commandes grues (DL),6.42,2.67,0.04,0.0
+bearers_PSS,Retour d'état grues (UL),5.69,0.0,0.0,0.0
+bearers_PSS,Voix PTT (DL),6.49,2.67,0.01,0.0
+bearers_PSS,Voix PTT (UL),5.69,0.0,0.0,0.0
+bearers_PSS,Vidéo grues + caméras (UL),317.18,0.84,66.51,18.51
+bearers_PSS,Données IHM grues (DL),502.95,3.34,99.89,48.94
+bearers_CQA,Commandes grues (DL),4.01,0.0,0.0,0.0
+bearers_CQA,Retour d'état grues (UL),5.69,0.0,0.0,0.0
+bearers_CQA,Voix PTT (DL),3.99,0.0,0.0,0.0
+bearers_CQA,Voix PTT (UL),5.69,0.0,0.0,0.0
+bearers_CQA,Vidéo grues + caméras (UL),317.18,0.84,66.51,18.51
+bearers_CQA,Données IHM grues (DL),367.68,2.78,99.74,30.98

@@ -1,0 +1,5 @@
+scenario,config,run,rate_mbps,n_cranes,ue,label,type,app,dir,port,offered_kbps,tx_pkts,rx_pkts,loss_pct,thr_kbps,delay_ms,jitter_ms,p95_ms,p99_ms,pct_gt20ms
+s2,r15_n1,4,15,1,0,grue_STS_1,grue_STS,video,UL,10000,15000,36044,36044,0,15000.2,5.88738,0.377812,6.51355,6.66025,0
+s2,r15_n1,4,15,1,0,grue_STS_1,grue_STS,commande,DL,10001,80,2696,2696,0,80.0028,4.0481,0,4.0481,4.0481,0
+s2,r15_n1,4,15,1,1,camera_quai_1,camera,video,UL,10002,3000,7229,7229,0,3000.4,6.41274,1.48521,9.00907,9.01051,0
+s2,r15_n1,4,15,1,2,camera_quai_2,camera,video,UL,10003,3000,7226,7226,0,3000.4,6.35866,1.48475,8.95415,8.9556,0

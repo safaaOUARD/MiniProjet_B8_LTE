@@ -1,0 +1,13 @@
+scenario,config,run,algo,speed_kmh,ue,label,type,x,y,z,speed_kmh,cell,dist_enb_m,dl_rsrp_dbm,dl_sinr_db,ul_sinr_db,n_ho,n_ho_ok,n_ho_fail,n_rlf
+s4,A3_faible_v5,5,A3_faible,5,0,agv_1_quai,agv_quai,100,90,2,5,2,400.5,-64.531,56.7841,40.2165,3,3,0,0
+s4,A3_faible_v5,5,A3_faible,5,1,agv_2_quai,agv_quai,900,90,2,5,2,400.5,-61.5087,59.9629,23.7542,5,5,0,0
+s4,A3_faible_v5,5,A3_faible,5,2,agv_3_quai,agv_quai,300,90,2,5,2,200.998,-63.1961,56.8897,13.961,5,5,0,0
+s4,A3_faible_v5,5,A3_faible,5,3,agv_4_parc,agv_parc,200,275,2,5,1,207.183,-100.483,22.2626,-19.6,0,0,0,0
+s4,A3_faible_v5,5,A3_faible,5,4,agv_5_parc,agv_parc,800,275,2,5,3,207.183,-106.91,15.1119,-18.728,5,5,0,0
+s4,A3_faible_v5,5,A3_faible,5,5,agv_6_parc,agv_parc,700,275,2,5,3,242.745,-99.7648,23.0417,-15.8384,1,1,0,0
+s4,A3_faible_v5,5,A3_faible,5,6,camera_120,camera,120,40,6,0,1,58.3095,-52.6229,69.4265,10.5972,0,0,0,0
+s4,A3_faible_v5,5,A3_faible,5,7,camera_220,camera,220,40,6,0,1,58.3095,-59.3671,62.5099,43.4284,0,0,0,0
+s4,A3_faible_v5,5,A3_faible,5,8,camera_450,camera,450,40,6,0,2,58.3095,-61.2606,61.4674,26.8907,0,0,0,0
+s4,A3_faible_v5,5,A3_faible,5,9,camera_550,camera,550,40,6,0,2,58.3095,-59.4471,63.3403,2.03622,0,0,0,0
+s4,A3_faible_v5,5,A3_faible,5,10,camera_780,camera,780,40,6,0,3,58.3095,-60.335,62.0224,25.6141,0,0,0,0
+s4,A3_faible_v5,5,A3_faible,5,11,camera_880,camera,880,40,6,0,3,58.3095,-55.6004,66.4587,14.7978,0,0,0,0

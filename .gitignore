@@ -1,0 +1,21 @@
+# ns-3 : on ne garde que notre code de simulation (scratch)
+ns3/*
+!ns3/ns-3.42/
+ns3/ns-3.42/*
+!ns3/ns-3.42/scratch/
+ns3/ns-3.42/scratch/*
+!ns3/ns-3.42/scratch/port-common.h
+!ns3/ns-3.42/scratch/s*_*.cc
+
+# NetAnim : application compilée et animation régénérable
+netanim/netanim-src/
+netanim/*.xml
+netanim/*.log
+netanim/resultats/
+
+# Fichiers temporaires
+results_live/
+.claude/
+.DS_Store
+__pycache__/
+*.log

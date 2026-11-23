@@ -1,0 +1,8 @@
+configuration,LOS_zone_%,LOS_parc_%,RSRP>-100_zone_%,RSRP>-100_parc_%,RSRP_median_parc_dBm,SINR>0dB_zone_%
+mixte_enb2_cont1,47.6,18.8,64.6,45.1,-101.8,98.4
+mixte_enb3_cont1,51.8,25.2,74.5,60.5,-96.8,96.1
+quai_enb1_cont0,100.0,100.0,100.0,100.0,-78.0,100.0
+quai_enb1_cont1,37.8,3.6,46.0,16.4,-109.3,100.0
+quai_enb2_cont1,40.2,7.3,55.4,30.8,-105.1,99.5
+quai_enb3_cont0,100.0,100.0,100.0,100.0,-74.2,93.1
+quai_enb3_cont1,42.6,11.1,65.1,46.0,-101.0,94.9

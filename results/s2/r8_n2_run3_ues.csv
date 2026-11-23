@@ -1,0 +1,5 @@
+scenario,config,run,rate_mbps,n_cranes,ue,label,type,x,y,z,speed_kmh,cell,dist_enb_m,dl_rsrp_dbm,dl_sinr_db,ul_sinr_db,n_ho,n_ho_ok,n_ho_fail,n_rlf
+s2,r8_n2,3,8,2,0,grue_STS_1,grue_STS,440,30,20,0,1,72.111,-65.3387,57.9004,40.842,0,0,0,0
+s2,r8_n2,3,8,2,1,grue_RTG_2,grue_RTG,465,275,12,0,1,207.966,-75.1181,48.1209,45.867,0,0,0,0
+s2,r8_n2,3,8,2,2,camera_quai_1,camera,300,40,6,0,1,202.237,-66.1025,57.1366,32.4199,0,0,0,0
+s2,r8_n2,3,8,2,3,camera_quai_2,camera,700,40,6,0,1,202.237,-73.4004,49.8386,38.397,0,0,0,0

@@ -1,0 +1,8 @@
+scenario,config,run,containers,ue,label,type,app,dir,port,offered_kbps,tx_pkts,rx_pkts,loss_pct,thr_kbps,delay_ms,jitter_ms,p95_ms,p99_ms,pct_gt20ms
+s1,avec_conteneurs,2,1,0,grue_quai_STS,grue,video,UL,10000,8000,19283,19283,0,8000.17,6.34465,0.500176,7.04367,7.04367,0
+s1,avec_conteneurs,2,1,0,grue_quai_STS,grue,commande,DL,10001,80,2700,2700,0,80.0132,3.54901,0,3.54901,3.54901,0
+s1,avec_conteneurs,2,1,1,grue_parc_RTG,grue,video,UL,10002,8000,19247,5911,69.2887,2456.93,842.364,0.894476,867.685,868.085,99.9896
+s1,avec_conteneurs,2,1,1,grue_parc_RTG,grue,commande,DL,10003,80,2694,2694,0,80.0212,3.85685,0,3.85685,3.85685,0
+s1,avec_conteneurs,2,1,2,camera_quai,camera,video,UL,10004,3000,7220,7220,0,3000.13,7.68379,1.4576,9.2148,9.21633,0
+s1,avec_conteneurs,2,1,3,camera_parc,camera,video,UL,10005,3000,7216,939,86.9873,390.389,5094.55,9.29606,5812.11,5813.04,100
+s1,avec_conteneurs,2,1,4,capteur_reefer,iot,telemetrie,UL,10006,0.8,27,27,0,0.802585,12.4594,0.000958462,12.4608,12.4608,0

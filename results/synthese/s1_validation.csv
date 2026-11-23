@@ -1,0 +1,11 @@
+config,terminal,dist_enb_m,dl_rsrp_dbm,dl_sinr_db,ul_sinr_db,video_UL_debit_kbps,video_UL_delai_ms,video_UL_pertes_%,commande_DL_debit_kbps,commande_DL_delai_ms,commande_DL_pertes_%,telemetrie_UL_debit_kbps,telemetrie_UL_delai_ms,telemetrie_UL_pertes_%
+sans_conteneurs,grue_quai_STS,64.03,-61.82,61.42,38.61,8000.22,6.13,0.0,80.01,4.01,0.0,,,
+sans_conteneurs,grue_parc_RTG,276.13,-73.55,49.69,33.79,8000.2,6.11,0.0,80.02,4.01,0.0,,,
+sans_conteneurs,camera_quai,202.24,-72.41,50.83,36.08,3000.2,7.01,0.0,,,,,,
+sans_conteneurs,camera_parc,475.66,-78.58,44.66,29.44,3000.18,7.25,0.0,,,,,,
+sans_conteneurs,capteur_reefer,235.05,-74.43,48.8,35.93,,,,,,,0.8,12.87,0.0
+avec_conteneurs,grue_quai_STS,64.03,-61.82,61.42,38.61,8000.22,6.41,0.0,80.01,4.01,0.0,,,
+avec_conteneurs,grue_parc_RTG,276.13,-93.78,29.46,13.83,4200.95,729.95,47.49,80.02,4.01,0.0,,,
+avec_conteneurs,camera_quai,202.24,-72.41,50.83,36.08,3000.2,7.59,0.0,,,,,,
+avec_conteneurs,camera_parc,475.66,-106.36,16.88,1.85,1181.24,1807.69,60.63,,,,,,
+avec_conteneurs,capteur_reefer,235.05,-100.39,22.85,11.45,,,,,,,0.8,13.17,0.0

@@ -1,0 +1,13 @@
+scenario,config,run,algo,speed_kmh,ue,label,type,x,y,z,speed_kmh,cell,dist_enb_m,dl_rsrp_dbm,dl_sinr_db,ul_sinr_db,n_ho,n_ho_ok,n_ho_fail,n_rlf
+s4,A3_faible_v30,1,A3_faible,30,0,agv_1_quai,agv_quai,100,90,2,30,2,400.5,-62.9822,48.8326,4.95104,1,1,0,0
+s4,A3_faible_v30,1,A3_faible,30,1,agv_2_quai,agv_quai,900,90,2,30,2,400.5,-61.1853,57.317,27.0207,3,3,0,0
+s4,A3_faible_v30,1,A3_faible,30,2,agv_3_quai,agv_quai,300,90,2,30,2,200.998,-62.6257,53.899,23.413,3,3,0,0
+s4,A3_faible_v30,1,A3_faible,30,3,agv_4_parc,agv_parc,200,275,2,30,1,207.183,-104.474,15.6894,-18.7315,0,0,0,0
+s4,A3_faible_v30,1,A3_faible,30,4,agv_5_parc,agv_parc,800,275,2,30,3,207.183,-112.077,8.81015,-18.4925,0,0,0,0
+s4,A3_faible_v30,1,A3_faible,30,5,agv_6_parc,agv_parc,700,275,2,30,3,242.745,-97.9194,23.4167,-19.1027,0,0,0,0
+s4,A3_faible_v30,1,A3_faible,30,6,camera_120,camera,120,40,6,0,1,58.3095,-56.999,59.9756,16.2963,0,0,0,0
+s4,A3_faible_v30,1,A3_faible,30,7,camera_220,camera,220,40,6,0,1,58.3095,-61.2106,54.4757,4.75862,0,0,0,0
+s4,A3_faible_v30,1,A3_faible,30,8,camera_450,camera,450,40,6,0,2,58.3095,-61.9844,54.2449,25.2616,0,0,0,0
+s4,A3_faible_v30,1,A3_faible,30,9,camera_550,camera,550,40,6,0,2,58.3095,-60.1695,56.5455,12.0684,0,0,0,0
+s4,A3_faible_v30,1,A3_faible,30,10,camera_780,camera,780,40,6,0,3,58.3095,-55.0136,63.498,17.7756,0,0,0,0
+s4,A3_faible_v30,1,A3_faible,30,11,camera_880,camera,880,40,6,0,3,58.3095,-68.1473,51.3912,25.0199,0,0,0,0

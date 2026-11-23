@@ -90,4 +90,3 @@ S'ouvre dans le navigateur (http://localhost:8501). Le menu de gauche donne acc�
 S0 à S6 (graphiques interactifs, tableaux, analyse rédigée, figure PNG du rapport), **Animation du réseau**
 (AGV colorés par cellule, handovers, RSRP et délai paquet), **Simulateur en direct** (lance une vraie
 simulation ns-3 avec les paramètres choisis) et Synthèse et limites.
-# MiniProjet_B8_LTE
