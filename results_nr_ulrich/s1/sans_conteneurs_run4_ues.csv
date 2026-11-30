@@ -1,0 +1,6 @@
+scenario,config,run,ue,label,type,x,y,z,dist_gnb_m
+s1_nr,sans_conteneurs,4,0,grue_quai_STS,grue,450,30,20,64.2262
+s1_nr,sans_conteneurs,4,1,grue_parc_RTG,grue,315,275,12,276.44
+s1_nr,sans_conteneurs,4,2,camera_quai,camera,700,40,6,203.128
+s1_nr,sans_conteneurs,4,3,camera_parc,camera,765,465,6,476.037
+s1_nr,sans_conteneurs,4,4,capteur_reefer,iot,615,275,2.5,236.128

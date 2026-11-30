@@ -566,8 +566,14 @@ def page_animation():
         st.markdown("L'animation officielle de ns-3 montre aussi le cœur EPC et les liens S1/X2/SGi. "
                     "Ouvrir ensuite `netanim/port_tanger_med.xml` avec l'icône dossier, puis Play.")
         if st.button("Ouvrir NetAnim"):
-            subprocess.Popen([str(ROOT / "netanim" / "lancer_netanim.sh")])
-            st.success("NetAnim s'ouvre dans une nouvelle fenêtre.")
+            script = ROOT / "netanim" / "lancer_netanim.sh"
+            try:
+                subprocess.Popen([str(script)])
+                st.success("NetAnim s'ouvre dans une nouvelle fenêtre.")
+            except OSError:
+                st.warning("NetAnim ne peut pas être lancé ici (le script est prévu pour macOS/Linux et "
+                           "NetAnim doit être compilé dans `netanim/netanim-src`). Ouvrez "
+                           "`netanim/port_tanger_med.xml` dans NetAnim depuis une machine Linux ou macOS.")
 
 
 # ----------------------------------------------------------------------------- simulateur
@@ -612,6 +618,12 @@ def page_simulateur():
         return
     st.caption(f"Durée de calcul estimée : {dur}.  Commande : `./ns3 run \"{prog} {' '.join(args)}\"`")
     if st.button("▶ Lancer la simulation", type="primary"):
+        exe = BIN / f"ns3.42-{prog}-optimized"
+        if not exe.exists():
+            st.error(f"Binaire ns-3 introuvable : `{exe}`. ns-3 n'est pas compilé sur cette machine "
+                     "(Windows) : le simulateur en direct demande un build Linux/macOS d'ns-3.42, "
+                     "ou WSL / Docker. Les pages de résultats fonctionnent sans lui.")
+            return
         out = LIVE / datetime.now().strftime("%Y%m%d_%H%M%S")
         t0 = time.time()
         with st.spinner("Simulation ns-3 en cours…"):
@@ -644,6 +656,121 @@ def page_simulateur():
                      .round(2), hide_index=True, width="stretch")
         st.dataframe(u[["label", "type", "cell", "dist_enb_m", "dl_rsrp_dbm", "dl_sinr_db", "ul_sinr_db", "n_ho"]].round(1),
                      hide_index=True, width="stretch")
+
+
+# ----------------------------------------------------------------------------- LTE vs NR
+NR_DIRS = {"Motif TDD par défaut (60 % montant)": "results_nr",
+           "Motif TDD « UL-rich » (90 % montant)": "results_nr_ulrich"}
+
+
+def _load_all(base, scen):
+    files = sorted((base / scen).glob("*_flows.csv"))
+    return pd.concat([pd.read_csv(f) for f in files], ignore_index=True) if files else pd.DataFrame()
+
+
+def _s2_per_run(df):
+    rows = []
+    for (rate, n, run), g in df.groupby(["rate_mbps", "n_cranes", "run"]):
+        v = g[(g.app == "video") & g.type.str.startswith("grue")]
+        if len(v):
+            rows.append({"rate": rate, "n": n, "run": run, "thr": v.thr_kbps.sum() / 1000,
+                         "ok": float((v.loss_pct <= 1.0).all()), "p95": v.p95_ms.mean()})
+    return pd.DataFrame(rows)
+
+
+def _supported(pr):
+    res = {}
+    for rate, g in pr.groupby("rate"):
+        best = 0
+        for n, gn in sorted(g.groupby("n")):
+            if gn.ok.mean() >= 0.9:
+                best = n
+            else:
+                break
+        res[rate] = best
+    return res
+
+
+@st.cache_data(show_spinner=False)
+def nr_data(nr_dir):
+    return {s: (_load_all(RES, s), _load_all(ROOT / nr_dir, s)) for s in ["s1", "s2", "s3"]}
+
+
+def page_nr():
+    header("Comparaison LTE / 5G NR",
+           "Comparer LTE (FDD) et 5G NR (TDD, 5G-LENA) sur les mêmes scénarios S1, S2 et S3.",
+           "10 MHz à 2,6 GHz, 43/23 dBm, UMa 3GPP, numérologie 30 kHz, 10 graines, IC 95 %.")
+    label = st.radio("Motif TDD du NR", list(NR_DIRS), horizontal=True)
+    nr_dir = NR_DIRS[label]
+    if not (ROOT / nr_dir / "s2").exists():
+        st.warning(f"Résultats NR absents : lancez `python3 scripts/run_all_nr.py` (dossier `{nr_dir}/`).")
+        return
+    D = nr_data(nr_dir)
+    st.info("Le LTE bande 7 est **FDD** (10 MHz montant en permanence) ; le NR est **TDD** : le montant n'a droit "
+            "qu'à une part du temps. Le motif TDD est le paramètre déterminant de l'écart.")
+
+    st.subheader("S2 — charge montante des grues")
+    (l2, n2) = D["s2"]
+    if len(l2) and len(n2):
+        pl, pn = _s2_per_run(l2), _s2_per_run(n2)
+        sl, sn = _supported(pl), _supported(pn)
+        st.dataframe(pd.DataFrame({"Débit par grue (Mbit/s)": sorted(sl),
+                                   "LTE : grues supportées": [sl[r] for r in sorted(sl)],
+                                   "NR : grues supportées": [sn.get(r, 0) for r in sorted(sl)]}),
+                     hide_index=True, width="stretch")
+        rate = st.radio("Débit par grue (Mbit/s)", sorted(sl), horizontal=True, key="nr_rate")
+        fig = go.Figure()
+        for lab, pr, col in [("LTE", pl, C[0]), ("NR", pn, C[1])]:
+            a = agg(pr[pr.rate == rate], ["n"], "thr")
+            fig.add_scatter(x=a.n, y=a.thr, error_y=dict(type="data", array=a.ic95), mode="lines+markers",
+                            name=lab, line=dict(color=col))
+        fig.update_layout(xaxis_title="Grues dans la cellule", yaxis_title="Débit montant des vidéos (Mbit/s)",
+                          height=400, title=f"Débit montant total à {rate:g} Mbit/s par grue", **LAYOUT)
+        st.plotly_chart(fig, width="stretch")
+
+    st.subheader("S1 — latence des commandes (descendant)")
+    (l1, n1) = D["s1"]
+    if len(l1) and len(n1):
+        rows = []
+        for cfg in sorted(set(l1.config) & set(n1.config)):
+            for lab, df in [("LTE", l1), ("NR", n1)]:
+                g = df[(df.config == cfg) & (df.app == "commande")]
+                m, h = ci95(g.groupby("run").delay_ms.mean())
+                rows.append({"Configuration": cfg.replace("_", " "), "Techno": lab, "Délai moyen (ms)": round(m, 2),
+                             "IC 95 % (ms)": round(h, 2), "p99 (ms)": round(g.p99_ms.mean(), 2),
+                             "Pertes (%)": round(g.loss_pct.mean(), 2)})
+        t = pd.DataFrame(rows)
+        c1, c2 = st.columns([2, 3])
+        c1.dataframe(t, hide_index=True, width="stretch")
+        fig = go.Figure()
+        for lab, col in [("LTE", C[0]), ("NR", C[1])]:
+            s = t[t.Techno == lab]
+            fig.add_bar(x=s.Configuration, y=s["Délai moyen (ms)"], error_y=dict(type="data", array=s["IC 95 % (ms)"]),
+                        name=lab, marker_color=col)
+        fig.update_layout(barmode="group", yaxis_title="Délai moyen (ms)", height=330, **LAYOUT)
+        c2.plotly_chart(fig, width="stretch")
+
+    st.subheader("S3 — ordonnanceurs (20 UE × 30 Mbit/s, descendant)")
+    (l3, n3) = D["s3"]
+    if len(l3) and len(n3):
+        if "ulrich" in nr_dir:
+            st.warning("Avec ce motif (10 % de slots descendants), S3 n'est pas représentatif : "
+                       "utilisez le motif par défaut pour comparer les ordonnanceurs.")
+        rows = []
+        for s in ["RR", "PF", "MT"]:
+            for lab, df in [("LTE", l3), ("NR", n3)]:
+                g = df[df.config == s]
+                if g.empty:
+                    continue
+                tot = g.groupby("run").thr_kbps.sum() / 1000
+                edge = g.groupby("run")[["thr_kbps"]].apply(lambda x: x.nsmallest(4, "thr_kbps").thr_kbps.mean())
+                m, h = ci95(tot)
+                rows.append({"Ordonnanceur": s, "Techno": lab, "Débit total (Mbit/s)": round(m, 1),
+                             "IC 95 %": round(h, 1), "Bord de cellule (kbit/s)": round(edge.mean())})
+        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+
+    for f in ["comparaison_s2_lte_nr" + ("_ulrich" if "ulrich" in nr_dir else "") + ".png"]:
+        report_png(f, "Débit montant LTE vs NR (S2)")
 
 
 # ----------------------------------------------------------------------------- synthèse
@@ -683,6 +810,7 @@ PAGES = {
     "S4 · Handover": page_s4,
     "S5 · QoS et bearers": page_s5,
     "Bonus · Dimensionnement": page_s6,
+    "5G NR · Comparaison LTE/NR": page_nr,
     "Animation du réseau": page_animation,
     "Simulateur en direct": page_simulateur,
     "Synthèse et limites": page_synthese,

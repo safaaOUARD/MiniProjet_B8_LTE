@@ -1,0 +1,4 @@
+scenario,config,run,ue,label,type,x,y,z,dist_gnb_m
+s2_nr,r8_n1,7,0,grue_STS_1,grue_STS,440,30,20,72.2842
+s2_nr,r8_n1,7,1,camera_quai_1,camera,300,40,6,203.128
+s2_nr,r8_n1,7,2,camera_quai_2,camera,700,40,6,203.128

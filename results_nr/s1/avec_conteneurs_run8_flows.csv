@@ -1,0 +1,8 @@
+scenario,config,run,rate_mbps,n_cranes,ue,label,type,app,dir,port,offered_kbps,tx_pkts,rx_pkts,loss_pct,thr_kbps,delay_ms,jitter_ms,p95_ms,p99_ms,pct_gt20ms
+s1_nr,avec_conteneurs,8,0,0,0,grue_quai_STS,grue,video,UL,10000,8000,25000,25000,0,8000,10.1955,0.983637,12,13,0
+s1_nr,avec_conteneurs,8,0,0,1,grue_parc_RTG,grue,video,UL,10002,8000,25000,17720,29.12,5670.4,359.154,1.21205,370,372,99.9323
+s1_nr,avec_conteneurs,8,0,0,2,camera_quai,camera,video,UL,10004,3000,9375,9375,0,3000,9.1099,1.6394,12,12,0
+s1_nr,avec_conteneurs,8,0,0,3,camera_parc,camera,video,UL,10005,3000,9375,5291,43.5627,1693.12,1192.02,2.2107,1264,1265,100
+s1_nr,avec_conteneurs,8,0,0,4,capteur_reefer,iot,telemetrie,UL,10006,0.8,30,30,0,0.8,7.72647,0.182266,8,13,0
+s1_nr,avec_conteneurs,8,0,0,0,grue_quai_STS,grue,commande,DL,10001,80,3000,3000,0,80,5.20721,7.14518e-05,6,6,0
+s1_nr,avec_conteneurs,8,0,0,1,grue_parc_RTG,grue,commande,DL,10003,80,3000,3000,0,80,5.17146,3.57259e-05,6,6,0

@@ -1,0 +1,12 @@
+scenario,config,run,ue,label,type,x,y,z,dist_gnb_m
+s2_nr,r4_n9,2,0,grue_STS_1,grue_STS,440,30,20,72.2842
+s2_nr,r4_n9,2,1,grue_RTG_2,grue_RTG,465,275,12,208.372
+s2_nr,r4_n9,2,2,grue_STS_3,grue_STS,560,30,20,72.2842
+s2_nr,r4_n9,2,3,grue_RTG_4,grue_RTG,565,180,12,128.429
+s2_nr,r4_n9,2,4,grue_STS_5,grue_STS,320,30,20,184.459
+s2_nr,r4_n9,2,5,grue_RTG_6,grue_RTG,365,375,12,333.795
+s2_nr,r4_n9,2,6,grue_STS_7,grue_STS,680,30,20,184.459
+s2_nr,r4_n9,2,7,grue_RTG_8,grue_RTG,665,275,12,263.475
+s2_nr,r4_n9,2,8,grue_STS_9,grue_STS,200,30,20,302.696
+s2_nr,r4_n9,2,9,camera_quai_1,camera,300,40,6,203.128
+s2_nr,r4_n9,2,10,camera_quai_2,camera,700,40,6,203.128

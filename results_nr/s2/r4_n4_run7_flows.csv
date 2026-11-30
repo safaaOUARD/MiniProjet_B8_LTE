@@ -1,0 +1,11 @@
+scenario,config,run,rate_mbps,n_cranes,ue,label,type,app,dir,port,offered_kbps,tx_pkts,rx_pkts,loss_pct,thr_kbps,delay_ms,jitter_ms,p95_ms,p99_ms,pct_gt20ms
+s2_nr,r4_n4,7,4,4,0,grue_STS_1,grue_STS,video,UL,10000,4000,12500,12500,0,4000,8.98296,2.3898,12,13,0
+s2_nr,r4_n4,7,4,4,1,grue_RTG_2,grue_RTG,video,UL,10002,4000,12500,424,96.608,135.68,9.15773,2.52422,13,14,0
+s2_nr,r4_n4,7,4,4,2,grue_STS_3,grue_STS,video,UL,10004,4000,12500,91,99.272,29.12,9.85767,2.25826,14,16,0
+s2_nr,r4_n4,7,4,4,3,grue_RTG_4,grue_RTG,video,UL,10006,4000,12500,26,99.792,8.32,10.4374,1.32698,14,14,0
+s2_nr,r4_n4,7,4,4,4,camera_quai_1,camera,video,UL,10008,3000,9375,9375,0,3000,9.00101,1.94089,12,12,0
+s2_nr,r4_n4,7,4,4,5,camera_quai_2,camera,video,UL,10009,3000,9375,9375,0,3000,9.18927,1.96135,12,13,0
+s2_nr,r4_n4,7,4,4,0,grue_STS_1,grue_STS,commande,DL,10001,80,3000,3000,0,80,5.27868,0.000107178,6,6,0
+s2_nr,r4_n4,7,4,4,1,grue_RTG_2,grue_RTG,commande,DL,10003,80,3000,3000,0,80,5.24302,0.000166722,6,6,0
+s2_nr,r4_n4,7,4,4,2,grue_STS_3,grue_STS,commande,DL,10005,80,3000,3000,0,80,5.20731,0.000166722,6,6,0
+s2_nr,r4_n4,7,4,4,3,grue_RTG_4,grue_RTG,commande,DL,10007,80,3000,3000,0,80,5.17159,0.000166722,6,6,0
